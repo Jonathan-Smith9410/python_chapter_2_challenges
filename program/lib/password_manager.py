@@ -43,4 +43,13 @@
 # == YOUR CODE ==
 
 class PasswordManager():
-    pass
+    def __init__(self):
+        self.password_dict = {}
+    def add(self, service_name, password):
+        spec_chars = "!@$%&"
+        if len(password) > 7 and any(char in spec_chars for char in password):
+            self.password_dict[service_name] = password
+    def get_for_service(self, service_name):
+        return self.password_dict.get(service_name)
+    def list_services(self):
+        return self.password_dict.keys()
